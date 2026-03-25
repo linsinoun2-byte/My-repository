@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neumorphism Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #e0e5ec;
+            --shadow-light: #ffffff;
+            --shadow-dark: #a3b1c6;
+            --primary-text: #444;
+            --accent: #6d5dfc;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--primary-text);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 30px;
+            background: var(--bg-color);
+            box-shadow: 9px 9px 16px var(--shadow-dark), 
+                        -9px -9px 16px var(--shadow-light);
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: url('https://via.placeholder.com/100') center/cover;
+            box-shadow: inset 6px 6px 12px var(--shadow-dark), 
+                        inset -6px -6px 12px var(--shadow-light);
+            border: 5px solid var(--bg-color);
+        }
+
+        h2 { margin-bottom: 5px; font-size: 1.5rem; }
+        p { font-size: 0.9rem; color: #777; margin-bottom: 25px; }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 20px;
+            border-radius: 15px;
+            border: none;
+            background: var(--bg-color);
+            box-shadow: 6px 6px 12px var(--shadow-dark), 
+                        -6px -6px 12px var(--shadow-light);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            color: var(--primary-text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:active {
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), 
+                        inset -4px -4px 8px var(--shadow-light);
+            transform: scale(0.98);
+        }
+
+        .btn-active {
+            color: var(--accent);
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), 
+                        inset -4px -4px 8px var(--shadow-light);
+        }
+
+        .icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        /* ប៊ូតុងបិទបើកធំ */
+        .main-toggle {
+            margin-top: 30px;
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="profile-img"></div>
+        <h2>ផ្ទាំងបញ្ជាគ្រូ</h2>
+        <p>គ្រប់គ្រងប្រព័ន្ធសិក្សា</p>
+
+        <div class="button-grid">
+            <button class="btn" onclick="toggleBtn(this)">
+                <span class="icon">🏠</span>
+                ទំព័រដើម
+            </button>
+            <button class="btn" onclick="toggleBtn(this)">
+                <span class="icon">📚</span>
+                មេរៀន
+            </button>
+            <button class="btn" onclick="toggleBtn(this)">
+                <span class="icon">📊</span>
+                ពិន្ទុ
+            </button>
+            <button class="btn" onclick="toggleBtn(this)">
+                <span class="icon">⚙️</span>
+                កំណត់
+            </button>
+        </div>
+
+        <button class="btn main-toggle" id="powerBtn" onclick="powerToggle()">
+            ស្ថានភាព៖ បិទ
+        </button>
+    </div>
+
+    <script>
+        // មុខងារសម្រាប់ប្តូរពណ៌ប៊ូតុងពេលចុច
+        function toggleBtn(element) {
+            element.classList.toggle('btn-active');
+        }
+
+        // មុខងារបិទបើកប៊ូតុងមេ
+        let isOn = false;
+        function powerToggle() {
+            const btn = document.getElementById('powerBtn');
+            isOn = !isOn;
+            
+            if (isOn) {
+                btn.innerText = "ស្ថានភាព៖ បើក";
+                btn.style.color = "#2ecc71";
+                btn.classList.add('btn-active');
+            } else {
+                btn.innerText = "ស្ថានភាព៖ បិទ";
+                btn.style.color = "var(--primary-text)";
+                btn.classList.remove('btn-active');
+            }
+        }
+    </script>
+
+</body>
+</html>
